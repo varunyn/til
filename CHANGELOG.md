@@ -30,6 +30,8 @@
 
 ### Fixed
 
+- Upgrade Next.js from 16.4.3 to 16.5.0 to pick up upstream security fixes.
+
 - Keep the Now-page blog stats visible with a dated snapshot when the blog cannot be reached during deployment, and retry temporary request failures.
 
 - Keep article titles crisp during list-to-post transitions instead of scaling and blurring overlapping text snapshots.
