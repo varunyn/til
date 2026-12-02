@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   FiBookOpen,
   FiClock,
+  FiFileText,
   FiGithub,
   FiHash,
   FiMoon,
@@ -19,6 +20,7 @@ import Search from "./search";
 const SECTIONS = [
   { href: "/", icon: FiBookOpen, label: "Notes" },
   { href: "/tags", icon: FiHash, label: "Topics" },
+  { href: "/digest", icon: FiFileText, label: "Digest" },
   { href: "/about", icon: FiUser, label: "About" },
   { href: "/now", icon: FiClock, label: "Now" },
 ];

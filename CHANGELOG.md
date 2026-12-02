@@ -4,6 +4,8 @@
 
 ### Added
 
+- Browse dated digests of discoveries, links, and project updates in a dedicated archive, with mobile navigation, search, RSS, and Markdown copies.
+
 - Add year selection and links to dated entries to the Now-page journal heatmap.
 
 - Show published-post totals, yearly posts, topics, and recent articles from varunyadav.com on the Now page.

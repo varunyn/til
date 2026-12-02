@@ -7,9 +7,7 @@ const BASE = "https://til.varunyadav.com";
 const MDX_SUFFIX = /\.mdx$/u;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
-const blogDir = path.join(root, "data", "blog");
 const outDir = path.join(root, "out");
-const outBlogDir = path.join(outDir, "blog");
 
 /** Escape characters that break common-markdown link labels. */
 function escapeLinkLabel(text) {
@@ -20,8 +18,9 @@ function escapeLinkLabel(text) {
     .replaceAll("]", "\\]");
 }
 
-async function main() {
-  await fs.access(outDir);
+async function writeCollection(type) {
+  const blogDir = path.join(root, "data", type);
+  const outBlogDir = path.join(outDir, type);
   await fs.mkdir(outBlogDir, { recursive: true });
 
   const entries = await fs.readdir(blogDir, { withFileTypes: true });
@@ -48,6 +47,7 @@ async function main() {
         desc: typeof data.desc === "string" ? data.desc : "",
         slug,
         title: typeof data.title === "string" ? data.title : slug,
+        type,
       };
     })
   );
@@ -62,6 +62,16 @@ async function main() {
     return 0;
   });
 
+  return posts;
+}
+
+async function main() {
+  await fs.access(outDir);
+  const collections = await Promise.all(
+    ["blog", "digest"].map(writeCollection)
+  );
+  const posts = collections.flat();
+
   const indexLines = [
     "# Today I Learned",
     "",
@@ -69,13 +79,13 @@ async function main() {
     "",
     `Human-readable site: ${BASE}/`,
     "",
-    "Markdown copies of each note live at `/blog/<slug>.md` (generated at build time from the MDX sources).",
+    "Markdown copies live at `/blog/<slug>.md` for notes and `/digest/<slug>.md` for digests (generated at build time from the MDX sources).",
     "",
     "## Posts",
     "",
     ...posts.map(
       (p) =>
-        `- [${escapeLinkLabel(p.title)}](${BASE}/blog/${p.slug}.md)${
+        `- [${escapeLinkLabel(p.title)}](${BASE}/${p.type}/${p.slug}.md)${
           p.desc ? ` — ${p.desc}` : ""
         }`
     ),
@@ -90,13 +100,13 @@ async function main() {
   const llmsLines = [
     "# til.varunyadav.com",
     "",
-    "> Short technical notes (TIL) by Varun Yadav.",
+    "> Short technical notes and periodic digests by Varun Yadav.",
     "",
     "## Markdown",
     "",
     `Site catalog (Markdown): ${BASE}/index.md`,
     "",
-    "Each post: `/blog/<slug>.md` (same slug as the HTML page).",
+    "Each note: `/blog/<slug>.md`. Each digest: `/digest/<slug>.md` (same slug as the HTML page).",
     "",
     "## Note on Accept: text/markdown",
     "",
@@ -107,7 +117,7 @@ async function main() {
     ...posts.map((p) => {
       const label = escapeLinkLabel(p.title);
       const tail = p.desc ? `: ${p.desc}` : "";
-      return `- [${label}](${BASE}/blog/${p.slug}.md)${tail}`;
+      return `- [${label}](${BASE}/${p.type}/${p.slug}.md)${tail}`;
     }),
     "",
   ];

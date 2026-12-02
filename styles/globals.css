@@ -665,7 +665,7 @@ button.theme-button { display: inline-flex; }
   inset: auto 0 0;
   z-index: 60;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   background: var(--color-page-bg);
   border-top: 1px solid #e5e7eb;

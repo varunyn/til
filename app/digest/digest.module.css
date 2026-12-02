@@ -1,0 +1,153 @@
+.digest {
+  padding-bottom: 32px;
+}
+
+.digest a:focus-visible {
+  outline: 2px solid var(--color-sorbus-700);
+  outline-offset: 4px;
+}
+
+.year {
+  padding-top: 20px;
+  border-top: 1px solid var(--digest-divider, #dfe1e5);
+}
+
+.year > h2 {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.editions {
+  margin-top: 8px;
+  list-style: none;
+}
+
+.editions li + li {
+  border-top: 1px solid var(--digest-divider, #dfe1e5);
+}
+
+.edition {
+  display: grid;
+  gap: 8px;
+  padding-block: 20px 24px;
+}
+
+.edition time,
+.meta {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--digest-muted, #606671);
+}
+
+.edition time {
+  padding-top: 4px;
+}
+
+.edition h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.body h2,
+.body h3 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+.body a {
+  color: var(--digest-accent, var(--color-sorbus-700));
+}
+
+.edition:hover h3,
+.earlier a,
+.back,
+.neighbors a {
+  color: var(--digest-accent, var(--color-sorbus-700));
+}
+
+.edition p,
+.earlier p {
+  max-width: 55ch;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--digest-muted, #606671);
+}
+
+.earlier {
+  padding-top: 24px;
+  margin-top: 32px;
+  border-top: 1px solid var(--digest-divider, #dfe1e5);
+}
+
+.earlier h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.earlier a,
+.back,
+.neighbors a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 13px;
+  text-underline-offset: 4px;
+}
+
+.earlier a:hover,
+.back:hover,
+.neighbors a:hover {
+  text-decoration: underline;
+}
+
+.back {
+  margin-bottom: 20px;
+}
+
+.articleHeader h1 {
+  text-wrap: balance;
+}
+
+.meta {
+  margin-top: 16px;
+}
+
+.body {
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+
+.articleFooter {
+  padding-top: 16px;
+  margin-top: 40px;
+  border-top: 1px solid var(--digest-divider, #dfe1e5);
+}
+
+.neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+}
+
+.empty {
+  padding-block: 24px;
+}
+
+[class~="dark"] .digest {
+  --digest-divider: #32363d;
+  --digest-muted: #a7adb8;
+  --digest-accent: var(--color-sorbus-300);
+}
+
+@media (min-width: 640px) {
+  .edition {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 24px;
+  }
+}

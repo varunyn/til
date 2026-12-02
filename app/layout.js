@@ -39,6 +39,14 @@ export default async function RootLayout({ children }) {
     tags: tags ?? [],
     title,
   }));
+  searchPosts.push(
+    ...getAllPosts("digest").map(({ title, slug, tags }) => ({
+      href: `/digest/${slug}`,
+      slug,
+      tags: tags ?? [],
+      title,
+    }))
+  );
 
   return (
     <html

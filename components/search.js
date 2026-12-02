@@ -182,10 +182,10 @@ export default function Search({ posts = [] }) {
           ) : (
             <ul className="space-y-0.5">
               {filtered.map((post) => (
-                <li key={post.slug}>
+                <li key={post.href ?? `/blog/${post.slug}`}>
                   <Link
                     className="block min-h-11 break-words px-4 py-3 text-sm hover:bg-gray-100 focus:bg-gray-100 focus:outline-none dark:focus:bg-gray-800 dark:hover:bg-gray-800"
-                    href={`/blog/${post.slug}`}
+                    href={post.href ?? `/blog/${post.slug}`}
                     onNavigate={close}
                     prefetch={false}
                     transitionTypes={["nav-forward"]}

@@ -10,6 +10,12 @@ export default function sitemap() {
   // Static pages
   const staticPages = [
     {
+      changeFrequency: "weekly",
+      lastModified: currentDate,
+      priority: 0.8,
+      url: `${baseUrl}/digest`,
+    },
+    {
       changeFrequency: "daily",
       lastModified: currentDate,
       priority: 1.0,
@@ -66,5 +72,12 @@ export default function sitemap() {
     url: `${baseUrl}/tags/${encodeURIComponent(tag)}`,
   }));
 
-  return [...staticPages, ...blogPages, ...tagPages];
+  const digestPages = getAllPosts("digest").map((post) => ({
+    changeFrequency: "monthly",
+    lastModified: new Date(post.updated || post.date),
+    priority: 0.8,
+    url: `${baseUrl}/digest/${post.slug}`,
+  }));
+
+  return [...staticPages, ...blogPages, ...digestPages, ...tagPages];
 }

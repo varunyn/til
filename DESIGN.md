@@ -202,7 +202,7 @@ The frontmatter records the actual role sizes and weights. Page headings use a r
 
 The sticky header uses a centered inner container with a maximum width of 1200px and a minimum height of 72px. The notes index and topic browser use an 800px maximum width. The mobile notes container starts with 24px top padding and 20px side padding; at 768px it changes to 48px top padding and 24px sides. The main wrapper also adds its existing top padding.
 
-Below 768px, the four-column navigation stays fixed at the bottom, with safe-area padding. The site wrapper reserves `calc(5rem + env(safe-area-inset-bottom))` below content. Navigation items have a minimum height of 52px; the wordmark, theme control, filters, and primary row links use a 44px minimum target. These are minimums, not fixed content heights.
+Below 768px, the five-column navigation stays fixed at the bottom, with safe-area padding. The site wrapper reserves `calc(5rem + env(safe-area-inset-bottom))` below content. Navigation items have a minimum height of 52px; the wordmark, theme control, filters, and primary row links use a 44px minimum target. These are minimums, not fixed content heights.
 
 Filters form a horizontally scrollable row with an 8px gap. Notes stack title and metadata on mobile. A compact metadata line pairs an orange topic link with the published date, separated by a middle dot. At 768px, rows use `minmax(0, 1fr) auto` columns with a 28px gap, placing metadata at the right. The topic browser uses two columns on mobile and three at 768px, with 24px column gaps. Long titles and topic names wrap. Note rows use 12px top and 8px bottom padding on mobile, changing to 14px block padding at 768px. Note-title links retain a 44px minimum height; compact topic links use a 28px minimum height and a 44px minimum width.
 
@@ -240,7 +240,7 @@ The search input is transparent inside the search dialog header, with interface 
 
 ### Navigation
 
-Desktop navigation uses the header row. Mobile navigation uses four icon-and-label tabs: Notes, Topics, About, and Now. Current tabs use `aria-current` and the implemented orange/tinted state. The mobile tab bar remains persistent during route transitions. Search and theme controls stay in the top header.
+Desktop navigation uses the header row. Mobile navigation uses five icon-and-label tabs: Notes, Topics, Digest, About, and Now. Current tabs use `aria-current` and the implemented orange/tinted state. The mobile tab bar remains persistent during route transitions. Search and theme controls stay in the top header.
 
 ### Focus and motion
 
@@ -268,3 +268,14 @@ Source of truth: `styles/globals.css`, `app/fonts.js`, `app/home-client.js`, `ap
 ## Now page
 
 The Now page uses a bento layout requested by the user: a compact, softly orange TIL summary beside a wider projects panel, paired blog and TIL writing panels, and a full-width journal. Panels use neutral surfaces, 16px corners, a single border, 16px gaps, and 20–24px padding. At widths below 760px they stack in DOM reading order. This panel treatment is scoped to `/now`; the note index retains its compact editorial rows.
+
+
+## Digest
+
+The Digest archive at `/digest` inherits the flat notes index, with editions grouped
+by year. Each edition pairs a compact date with a title and description; dates
+stack above titles on mobile and form a narrow left column from 640px. Earlier
+monthly recaps remain linked on the main blog. Edition pages use the shared serif
+reading typography with sans-serif headings, a date and reading time, archive and
+adjacent-edition links, and the shared RSS feed. Article links use the accessible
+Sorbus deep orange in light mode and Sorbus soft orange in dark mode.
