@@ -1,0 +1,22 @@
+---
+title: "Make failures visible, keep feedback honest"
+date: 2026-11-27
+desc: "A failure history for background jobs, an answer threshold for feedback, and an API for public X data."
+tags: [digest, automation, dev-tools]
+---
+
+## Keep failed jobs visible
+
+I use Hermes to run recurring jobs in the background. Hermes recorded the errors, but I had to open it and check the run history to find them. If I only looked after the next successful run, I could easily miss that an earlier run had failed.
+
+I wanted to see those failures from my task app, so I added a failure panel to its calendar. It groups errors by job and shows what went wrong and when. Active jobs that need attention appear together, and earlier failures stay in the history after a job recovers. I can catch up on what happened the next time I open the calendar.
+
+## Require enough answers before giving advice
+
+After a week with zero answers, my daily-question evaluator started recommending that I avoid entire topics. I changed it to require at least three answers in the current window before giving advice about question categories.
+
+With fewer answers, it looks back for earlier responses and marks that evidence as weak. If it finds no responses, it leaves out the advice on what to avoid.
+
+## An API for public X data
+
+I am giving TwitterAPI.io a try for looking up public posts, profiles, timelines, and replies. It offers an API and a hosted MCP endpoint. [TwitterAPI.io](https://twitterapi.io/)
